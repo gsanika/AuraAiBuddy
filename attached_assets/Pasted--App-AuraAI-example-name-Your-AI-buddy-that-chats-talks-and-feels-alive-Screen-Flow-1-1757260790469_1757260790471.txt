@@ -1,0 +1,106 @@
+📱 App: AuraAI (example name)
+
+"Your AI buddy that chats, talks, and feels alive"
+
+🖥️ Screen Flow
+1️⃣ Splash Screen
+
+App logo + tagline (“Your AI Buddy, Anytime, Anywhere”).
+
+Smooth animation of the Bitmoji avatar waving.
+
+2️⃣ Onboarding Screen
+
+Intro slides:
+
+“Meet your AI buddy 🤖”
+
+“Chat, talk & share your feelings 💬🎙️”
+
+“Switch to video anytime 📹”
+
+Button: Get Started.
+
+3️⃣ Sign Up / Profile Setup
+
+Name, nickname, or avatar style selection.
+
+Option to choose:
+
+Male/Female/Neutral AI buddy voice.
+
+Bitmoji style avatar (powered by Ready Player Me / custom).
+
+Button: Continue.
+
+4️⃣ Home Screen (Main Hub)
+
+Shows the AI avatar (Bitmoji) in the center, animated.
+
+Options below:
+
+Chat 💬 (text + emoji conversation).
+
+Voice Talk 🎙️ (real-time speech recognition + TTS).
+
+Video Mode 📹 (AI avatar talks like in a video call).
+
+Journal 📓 (save your chats, moods).
+
+5️⃣ Chat Screen
+
+Simple WhatsApp-like interface.
+
+Left side: User messages.
+
+Right side: AI messages with avatar expressions (happy, sad, thinking).
+
+Features:
+
+Emoji reactions.
+
+AI can send GIF-like mini animations of the avatar.
+
+6️⃣ Voice Talk Screen
+
+Large microphone button to talk.
+
+AI avatar lip-syncs while responding with voice.
+
+Subtitles displayed below.
+
+Option to switch back to text mode instantly.
+
+7️⃣ Video Communication Screen
+
+Looks like a video call.
+
+AI avatar appears in a small frame, talking live.
+
+User’s camera optional (can turn on/off).
+
+AI maintains eye contact & expressions.
+
+8️⃣ Mood Journal Screen
+
+Daily mood tracker: happy, stressed, neutral, etc.
+
+Notes section: “What’s on your mind today?”
+
+AI buddy gives encouraging responses or suggestions (like breathing exercise or joke).
+
+9️⃣ Settings Screen
+
+Change avatar look, voice, or personality style.
+
+Dark mode / light mode.
+
+Privacy settings.
+
+🎯 Special Features
+
+Offline mode: AI gives small pre-stored replies if no internet.
+
+Emotional AI: Detects tone of your voice and reacts (excited, calm, supportive).
+
+Gamified friendship meter: Tracks how often you chat → avatar evolves with you.
