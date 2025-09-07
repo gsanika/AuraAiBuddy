@@ -189,3 +189,65 @@
     transform: translateY(0);
   }
 }
+
+/* Video call specific animations */
+.video-call-active {
+  animation: videoCallGlow 2s ease-in-out infinite;
+}
+
+@keyframes videoCallGlow {
+  0%, 100% { 
+    box-shadow: 0 0 20px var(--primary); 
+  }
+  50% { 
+    box-shadow: 0 0 40px var(--accent); 
+  }
+}
+
+.call-button-pulse {
+  animation: callButtonPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes callButtonPulse {
+  0%, 100% { 
+    transform: scale(1); 
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+  }
+  50% { 
+    transform: scale(1.05); 
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+  }
+}
+
+.ai-speaking {
+  animation: aiSpeaking 1s ease-in-out infinite;
+}
+
+@keyframes aiSpeaking {
+  0%, 100% { 
+    opacity: 1; 
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.8; 
+    transform: scale(1.02);
+  }
+}
+
+.video-overlay {
+  background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+  backdrop-filter: blur(2px);
+}
+
+.connection-indicator {
+  animation: connectionPulse 2s ease-in-out infinite;
+}
+
+@keyframes connectionPulse {
+  0%, 100% { 
+    background-color: rgb(34, 197, 94); 
+  }
+  50% { 
+    background-color: rgb(22, 163, 74); 
+  }
+}
