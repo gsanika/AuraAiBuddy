@@ -1,0 +1,505 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraAI - Your AI Buddy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["var(--font-sans)"],
+                }
+            },
+        }
+    };
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --background: hsl(220 15% 97%);
+            --foreground: hsl(220 13% 13%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(220 13% 13%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(220 13% 13%);
+            --primary: hsl(262 80% 58%);
+            --primary-foreground: hsl(0 0% 100%);
+            --secondary: hsl(220 14% 96%);
+            --secondary-foreground: hsl(220 13% 13%);
+            --muted: hsl(220 14% 96%);
+            --muted-foreground: hsl(220 13% 45%);
+            --accent: hsl(320 65% 65%);
+            --accent-foreground: hsl(0 0% 100%);
+            --destructive: hsl(0 84% 60%);
+            --destructive-foreground: hsl(0 0% 100%);
+            --border: hsl(220 13% 91%);
+            --input: hsl(220 13% 91%);
+            --ring: hsl(262 80% 58%);
+            --radius: 12px;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        .dark {
+            --background: hsl(220 15% 8%);
+            --foreground: hsl(220 13% 95%);
+            --card: hsl(220 15% 12%);
+            --card-foreground: hsl(220 13% 95%);
+            --popover: hsl(220 15% 12%);
+            --popover-foreground: hsl(220 13% 95%);
+            --primary: hsl(262 80% 58%);
+            --primary-foreground: hsl(0 0% 100%);
+            --secondary: hsl(220 15% 16%);
+            --secondary-foreground: hsl(220 13% 95%);
+            --muted: hsl(220 15% 16%);
+            --muted-foreground: hsl(220 13% 65%);
+            --accent: hsl(320 65% 65%);
+            --accent-foreground: hsl(220 15% 8%);
+            --destructive: hsl(0 84% 60%);
+            --destructive-foreground: hsl(0 0% 100%);
+            --border: hsl(220 15% 20%);
+            --input: hsl(220 15% 20%);
+            --ring: hsl(262 80% 58%);
+        }
+
+        * {
+            border-color: var(--border);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--foreground);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+
+        .avatar-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1); 
+                opacity: 1; 
+            }
+            50% { 
+                transform: scale(1.05); 
+                opacity: 0.9; 
+            }
+        }
+
+        .floating-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .chat-bubble {
+            max-width: 85%;
+            word-wrap: break-word;
+        }
+
+        .voice-wave {
+            animation: wave 1.5s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { height: 20px; }
+            50% { height: 40px; }
+        }
+
+        .mode-card {
+            transition: all 0.3s ease;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.15);
+        }
+
+        .mood-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .mood-happy { background-color: #10b981; }
+        .mood-neutral { background-color: #f59e0b; }
+        .mood-sad { background-color: #ef4444; }
+
+        .nav-item {
+            transition: all 0.2s ease;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-background">
+    <!-- @COMPONENT: AppContainer -->
+    <div id="app" class="max-w-md mx-auto bg-card shadow-xl min-h-screen relative overflow-hidden">
+        
+        <!-- @COMPONENT: StatusBar -->
+        <div class="flex justify-between items-center p-4 pt-12 bg-gradient-to-r from-primary to-accent text-primary-foreground">
+            <div class="flex items-center space-x-2">
+                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                <span class="text-sm font-medium">AuraAI Online</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button class="p-2 rounded-full hover:bg-white/20 transition-colors" data-event="click:toggleSettings">
+                    <i class="fas fa-cog text-sm"></i>
+                </button>
+                <button class="p-2 rounded-full hover:bg-white/20 transition-colors" data-event="click:toggleProfile">
+                    <!-- User profile picture placeholder -->
+                    <div class="w-6 h-6 bg-white/30 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-xs"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- @COMPONENT: MainContent -->
+        <div class="flex-1 px-6 py-8">
+            
+            <!-- @COMPONENT: WelcomeSection -->
+            <div class="text-center mb-8">
+                <h1 class="text-2xl font-bold text-foreground mb-2">Hello, <span data-bind="user.name" class="text-primary">Alex</span>! 👋</h1>
+                <p class="text-muted-foreground text-sm">Your AI buddy is ready to chat</p>
+            </div>
+
+            <!-- @COMPONENT: AvatarContainer -->
+            <div class="flex justify-center mb-8">
+                <div class="relative">
+                    <!-- AI Avatar with floating animation -->
+                    <div class="w-32 h-32 rounded-full gradient-bg p-1 floating-animation">
+                        <div class="w-full h-full bg-white rounded-full flex items-center justify-center avatar-pulse">
+                            <!-- Placeholder for Bitmoji/Ready Player Me avatar -->
+                            <div class="w-24 h-24 bg-gradient-to-br from-purple-200 to-pink-200 rounded-full flex items-center justify-center">
+                                <i class="fas fa-robot text-3xl text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Status indicator -->
+                    <div class="absolute bottom-2 right-2 w-6 h-6 bg-green-400 rounded-full border-4 border-white"></div>
+                    <!-- @FUNCTIONALITY: Avatar should animate expressions based on conversation context -->
+                </div>
+            </div>
+
+            <!-- @COMPONENT: QuickStats -->
+            <div class="grid grid-cols-2 gap-4 mb-8">
+                <div class="bg-secondary/50 rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-primary" data-bind="stats.conversations">47</div>
+                    <div class="text-xs text-muted-foreground">Conversations</div>
+                </div>
+                <div class="bg-secondary/50 rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-accent" data-bind="stats.friendship_level">Level 8</div>
+                    <div class="text-xs text-muted-foreground">Friendship</div>
+                </div>
+            </div>
+
+            <!-- @COMPONENT: InteractionModes -->
+            <div class="space-y-4 mb-8">
+                <h2 class="text-lg font-semibold text-foreground mb-4">Choose Your Mode</h2>
+                
+                <!-- Chat Mode Card -->
+                <div class="mode-card bg-card border border-border rounded-xl p-4 cursor-pointer" data-event="click:openChatMode">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-comments text-white text-lg"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-foreground">Text Chat</h3>
+                            <p class="text-sm text-muted-foreground">Type and chat with emojis</p>
+                        </div>
+                        <div class="text-muted-foreground">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voice Mode Card -->
+                <div class="mode-card bg-card border border-border rounded-xl p-4 cursor-pointer" data-event="click:openVoiceMode">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-microphone text-white text-lg"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-foreground">Voice Talk</h3>
+                            <p class="text-sm text-muted-foreground">Speak naturally with your buddy</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <!-- Voice activity indicators -->
+                            <div class="voice-wave bg-green-400 w-1 rounded-full"></div>
+                            <div class="voice-wave bg-green-400 w-1 rounded-full" style="animation-delay: 0.2s;"></div>
+                            <div class="voice-wave bg-green-400 w-1 rounded-full" style="animation-delay: 0.4s;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Mode Card -->
+                <div class="mode-card bg-card border border-border rounded-xl p-4 cursor-pointer" data-event="click:openVideoMode">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-video text-white text-lg"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-foreground">Video Call</h3>
+                            <p class="text-sm text-muted-foreground">Face-to-face conversation</p>
+                        </div>
+                        <div class="text-muted-foreground">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- @COMPONENT: MoodSection -->
+            <div class="bg-gradient-to-br from-accent/10 to-primary/10 rounded-xl p-4 mb-8">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-semibold text-foreground">Today's Mood</h3>
+                    <button class="text-sm text-primary font-medium" data-event="click:openMoodJournal">
+                        View Journal
+                    </button>
+                </div>
+                <div class="flex items-center space-x-3 mb-3">
+                    <span class="mood-indicator mood-happy"></span>
+                    <span class="text-sm text-foreground" data-bind="mood.current">Feeling Good</span>
+                    <span class="text-xs text-muted-foreground" data-bind="mood.time">2 hours ago</span>
+                </div>
+                <p class="text-sm text-muted-foreground mb-3" data-bind="mood.note">"Had a productive morning and feeling optimistic about the day ahead!"</p>
+                <button class="w-full bg-primary text-primary-foreground rounded-lg py-2 text-sm font-medium hover:bg-primary/90 transition-colors" data-event="click:updateMood">
+                    Update Mood
+                </button>
+            </div>
+
+            <!-- @COMPONENT: RecentActivity -->
+            <div class="mb-8">
+                <h3 class="font-semibold text-foreground mb-4">Recent Conversations</h3>
+                <!-- @MAP: recentChats.map(chat => ( -->
+                <div class="space-y-3">
+                    <div class="flex items-start space-x-3 p-3 bg-secondary/30 rounded-lg" data-mock="true">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-robot text-white text-xs"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm text-foreground chat-bubble">"That's a great question! Let me think about the best approach..."</p>
+                            <p class="text-xs text-muted-foreground mt-1">15 minutes ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3 p-3 bg-muted/30 rounded-lg" data-mock="true">
+                        <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-user text-muted-foreground text-xs"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm text-foreground chat-bubble">"How can I be more productive with my daily routine?"</p>
+                            <p class="text-xs text-muted-foreground mt-1">16 minutes ago</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+
+        <!-- @COMPONENT: BottomNavigation -->
+        <div class="absolute bottom-0 left-0 right-0 bg-card border-t border-border">
+            <div class="flex items-center justify-around py-4">
+                <button class="nav-item active flex flex-col items-center space-y-1 p-2" data-event="click:navigateHome">
+                    <i class="fas fa-home text-lg"></i>
+                    <span class="text-xs">Home</span>
+                </button>
+                <button class="nav-item flex flex-col items-center space-y-1 p-2" data-event="click:navigateChat">
+                    <i class="fas fa-comments text-lg"></i>
+                    <span class="text-xs">Chat</span>
+                </button>
+                <button class="nav-item flex flex-col items-center space-y-1 p-2" data-event="click:navigateVoice">
+                    <i class="fas fa-microphone text-lg"></i>
+                    <span class="text-xs">Voice</span>
+                </button>
+                <button class="nav-item flex flex-col items-center space-y-1 p-2" data-event="click:navigateJournal">
+                    <i class="fas fa-book text-lg"></i>
+                    <span class="text-xs">Journal</span>
+                </button>
+                <button class="nav-item flex flex-col items-center space-y-1 p-2" data-event="click:navigateProfile">
+                    <i class="fas fa-user text-lg"></i>
+                    <span class="text-xs">Profile</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- @COMPONENT: FloatingActionButton -->
+        <button class="fixed bottom-20 right-6 w-14 h-14 bg-primary text-primary-foreground rounded-full shadow-lg flex items-center justify-center hover:bg-primary/90 transition-all hover:scale-110" data-event="click:quickChat">
+            <i class="fas fa-plus text-lg"></i>
+        </button>
+        
+    </div>
+    <!-- @END_COMPONENT: AppContainer -->
+
+    <!-- @COMPONENT: HiddenScreens (for demonstration) -->
+    <!-- These would be separate views in a real app -->
+    
+    <!-- Chat Screen Template (hidden) -->
+    <div id="chatScreen" class="hidden max-w-md mx-auto bg-card shadow-xl min-h-screen">
+        <!-- @COMPONENT: ChatHeader -->
+        <div class="bg-primary text-primary-foreground p-4 flex items-center space-x-3">
+            <button class="p-2 hover:bg-white/20 rounded-full" data-event="click:goBack">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                <i class="fas fa-robot text-sm"></i>
+            </div>
+            <div class="flex-1">
+                <h3 class="font-semibold">AuraAI</h3>
+                <p class="text-xs opacity-80">Online now</p>
+            </div>
+            <button class="p-2 hover:bg-white/20 rounded-full" data-event="click:switchToVoice">
+                <i class="fas fa-microphone"></i>
+            </button>
+        </div>
+
+        <!-- @COMPONENT: ChatMessages -->
+        <div class="flex-1 p-4 space-y-4 pb-20" style="height: calc(100vh - 160px); overflow-y: auto;">
+            <!-- @MAP: messages.map(message => ( -->
+            <div class="flex items-start space-x-2" data-mock="true">
+                <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-robot text-white text-xs"></i>
+                </div>
+                <div class="chat-bubble bg-secondary text-secondary-foreground p-3 rounded-lg rounded-tl-none">
+                    <p class="text-sm">Hi there! I'm excited to chat with you today. How are you feeling? 😊</p>
+                    <span class="text-xs opacity-70 mt-1 block">Just now</span>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+
+        <!-- @COMPONENT: ChatInput -->
+        <div class="absolute bottom-0 left-0 right-0 bg-card border-t border-border p-4">
+            <div class="flex items-center space-x-2">
+                <button class="p-2 text-muted-foreground hover:text-foreground" data-event="click:addEmoji">
+                    <i class="fas fa-smile"></i>
+                </button>
+                <input type="text" placeholder="Type your message..." class="flex-1 bg-secondary rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary" data-event="input:handleTyping">
+                <button class="p-2 bg-primary text-primary-foreground rounded-full hover:bg-primary/90" data-event="click:sendMessage">
+                    <i class="fas fa-paper-plane text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TODO: Implement OpenAI API integration for conversational AI
+        // TODO: Implement Web Speech API for voice features
+        // TODO: Add avatar animation system with CSS/JavaScript
+        // TODO: Implement mood tracking with local storage
+        // TODO: Add PWA manifest and service worker
+        // TODO: Implement proper routing between screens
+        
+        (() => {
+            // Simple demo interactions
+            document.addEventListener('DOMContentLoaded', function() {
+                // Simulate real-time status updates
+                const statusIndicators = document.querySelectorAll('.voice-wave');
+                
+                // Add click handlers for mode cards
+                document.querySelectorAll('.mode-card').forEach(card => {
+                    card.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        // TODO: Navigate to respective mode screens
+                        console.log('Mode selected:', this.querySelector('h3').textContent);
+                    });
+                });
+
+                // Bottom navigation interactions
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        // Remove active class from all items
+                        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                        // Add active class to clicked item
+                        this.classList.add('active');
+                    });
+                });
+
+                // Floating action button
+                document.querySelector('button[data-event="click:quickChat"]')?.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // TODO: Open quick chat or voice recording
+                    console.log('Quick chat initiated');
+                });
+
+                // Mood update button
+                document.querySelector('button[data-event="click:updateMood"]')?.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // TODO: Open mood selection interface
+                    console.log('Mood update requested');
+                });
+
+                // Settings and profile buttons
+                document.querySelector('button[data-event="click:toggleSettings"]')?.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // TODO: Open settings panel
+                    console.log('Settings panel requested');
+                });
+
+                document.querySelector('button[data-event="click:toggleProfile"]')?.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // TODO: Open profile panel
+                    console.log('Profile panel requested');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

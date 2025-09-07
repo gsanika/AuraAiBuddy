@@ -90,7 +90,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Get conversation history for context
         const messages = await storage.getConversationMessages(req.params.id);
         const chatHistory = messages.map(msg => ({
-          role: msg.role,
+          role: msg.role as 'user' | 'assistant' | 'system',
           content: msg.content
         }));
 

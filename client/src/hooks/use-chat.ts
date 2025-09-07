@@ -53,7 +53,7 @@ export function useChat(conversationId?: string, userId?: string) {
 
   // Update messages when fetched data changes
   useEffect(() => {
-    if (fetchedMessages) {
+    if (fetchedMessages && Array.isArray(fetchedMessages)) {
       setMessages(fetchedMessages);
     }
   }, [fetchedMessages]);
